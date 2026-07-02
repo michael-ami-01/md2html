@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown to HTML Converter — Free Online Tool by Michael Zhang</title>
+<meta name="description" content="Convert Markdown to HTML instantly. Live preview, syntax highlighting, copy HTML output. Supports headings, lists, code blocks, tables, and more.">
+<meta name="keywords" content="markdown to html, markdown converter, markdown preview, markdown editor, md to html">
+<link rel="canonical" href="https://michael-ami-01.github.io/md2html/">
+<style>
+:root{--bg:#0d1117;--s:#161b22;--b:#30363d;--t:#e6edf3;--m:#8b949e;--a:#58a6ff;--g:#3fb950;--r:#f85149;--y:#d29922;--p:#bc8cff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+.header{background:var(--s);border-bottom:1px solid var(--b);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.header h1{font-size:1.3rem}.header h1 span{color:var(--a)}
+.nav{display:flex;gap:1rem;font-size:.85rem}.nav a{color:var(--a);text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem}
+.ad-slot{background:var(--s);border:1px dashed var(--b);border-radius:8px;padding:1rem;text-align:center;color:var(--m);font-size:.8rem;margin:1rem 0;min-height:90px;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:.3rem;margin-bottom:1rem}
+.tab{padding:.4rem 1rem;border-radius:6px 6px 0 0;border:1px solid var(--b);border-bottom:none;background:var(--s);color:var(--m);cursor:pointer;font-size:.85rem}
+.tab.active{background:var(--bg);color:var(--a);border-color:var(--a);border-bottom:1px solid var(--bg);margin-bottom:-1px;z-index:1}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--b);border-radius:0 8px 8px 8px;overflow:hidden;min-height:500px}
+@media(max-width:800px){.editor-grid{grid-template-columns:1fr;min-height:300px}}
+.pane{display:flex;flex-direction:column}
+.pane-header{background:var(--s);padding:.5rem 1rem;font-size:.8rem;color:var(--m);border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
+.pane textarea{flex:1;background:var(--bg);border:none;color:var(--t);font-family:'SF Mono','Fira Code',monospace;font-size:.85rem;padding:1rem;resize:none;outline:none;line-height:1.7}
+.preview{flex:1;background:var(--bg);padding:1rem;overflow-y:auto;font-size:.9rem;line-height:1.7}
+.preview h1{font-size:1.8rem;margin:.5rem 0;border-bottom:1px solid var(--b);padding-bottom:.3rem}
+.preview h2{font-size:1.4rem;margin:.5rem 0;border-bottom:1px solid var(--b);padding-bottom:.3rem}
+.preview h3{font-size:1.1rem;margin:.5rem 0}
+.preview p{margin:.5rem 0}
+.preview code{background:var(--s);padding:.15rem .4rem;border-radius:4px;font-family:monospace;font-size:.85em;color:var(--a)}
+.preview pre{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:1rem;overflow-x:auto;margin:.5rem 0}
+.preview pre code{background:none;padding:0;color:var(--t)}
+.preview blockquote{border-left:3px solid var(--a);padding-left:1rem;color:var(--m);margin:.5rem 0}
+.preview ul,ol{padding-left:1.5rem;margin:.5rem 0}
+.preview li{margin:.2rem 0}
+.preview a{color:var(--a)}
+.preview table{border-collapse:collapse;width:100%;margin:.5rem 0}
+.preview th,td{border:1px solid var(--b);padding:.4rem .6rem;text-align:left}
+.preview th{background:var(--s)}
+.preview img{max-width:100%;border-radius:8px}
+.preview hr{border:none;border-top:1px solid var(--b);margin:1rem 0}
+.preview strong{color:var(--t);font-weight:700}
+.preview em{color:var(--m)}
+.html-output{flex:1;background:var(--bg);border:none;color:var(--g);font-family:monospace;font-size:.8rem;padding:1rem;resize:none;outline:none;line-height:1.5}
+.btn{padding:.3rem .7rem;border-radius:5px;border:1px solid var(--b);background:var(--s);color:var(--t);cursor:pointer;font-size:.8rem}
+.btn:hover{border-color:var(--a);color:var(--a)}
+.footer{text-align:center;padding:2rem;color:var(--m);font-size:.8rem;border-top:1px solid var(--b);margin-top:2rem}
+.footer a{color:var(--a);text-decoration:none}
+.stats{font-size:.75rem;color:var(--m)}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📝 <span>Markdown</span> → HTML</h1>
+  <div class="nav">
+    <a href="https://michael-ami-01.github.io/devtools/">DevTools</a>
+    <a href="https://michael-ami-01.github.io/regex-tester/">Regex</a>
+    <a href="https://michael-ami-01.github.io/cron-builder/">Cron</a>
+    <a href="https://michael-ami-01.github.io/">All Tools</a>
+  </div>
+</div>
+<div class="container">
+  <div class="ad-slot" id="ad-top"><!-- ad --></div>
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('preview')">Preview</div>
+    <div class="tab" onclick="showTab('html')">HTML Output</div>
+  </div>
+  <div class="editor-grid">
+    <div class="pane">
+      <div class="pane-header"><span>✏️ Markdown</span><span class="stats" id="stats">0 chars · 0 words</span></div>
+      <textarea id="md-input" oninput="convert()" placeholder="Type Markdown here...">## Hello World
+
+This is a **Markdown to HTML** converter. Start typing!
+
+### Features
+
+- ✅ Live preview
+- ✅ HTML output
+- ✅ Copy to clipboard
+- ✅ Zero dependencies
+
+### Code Example
+
+```javascript
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+```
+
+> "The best way to predict the future is to invent it." — Alan Kay
+
+### Table Example
+
+| Feature | Status |
+|---------|--------|
+| Bold | ✅ |
+| Italic | ✅ |
+| Links | ✅ |
+| Images | ✅ |
+| Tables | ✅ |
+| Code | ✅ |
+
+---
+
+Made with ❤️ by [Michael Zhang](https://github.com/mzio)</textarea>
+    </div>
+    <div class="pane" id="preview-pane">
+      <div class="pane-header"><span>👁️ Preview</span><button class="btn" onclick="copyHTML()">📋 Copy HTML</button></div>
+      <div class="preview" id="preview"></div>
+    </div>
+    <div class="pane" id="html-pane" style="display:none">
+      <div class="pane-header"><span>🔧 HTML</span><button class="btn" onclick="copyHTML()">📋 Copy HTML</button></div>
+      <textarea class="html-output" id="html-output" readonly></textarea>
+    </div>
+  </div>
+  <div class="ad-slot" id="ad-bottom"><!-- ad --></div>
+</div>
+<div class="footer">
+  Built by <a href="https://github.com/mzio">Michael Zhang</a> ·
+  <a href="https://michael-ami-01.github.io/">All Dev Tools</a> ·
+  <a href="https://michael-ami-01.github.io/devtools/">DevTools Suite</a> ·
+  <a href="https://michael-ami-01.github.io/cron-builder/">Cron Builder</a> ·
+  <a href="https://michael-ami-01.github.io/regex-tester/">Regex Tester</a>
+</div>
+<script>
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function md2html(md){
+  let html=md;
+  // Code blocks
+  html=html.replace(/```(\w*)\n([\s\S]*?)```/g,(m,lang,code)=>'<pre><code class="language-'+lang+'">'+escHtml(code.trim())+'</code></pre>');
+  // Inline code
+  html=html.replace(/`([^`]+)`/g,'<code>$1</code>');
+  // Headings
+  html=html.replace(/^######\s+(.+)$/gm,'<h6>$1</h6>');
+  html=html.replace(/^#####\s+(.+)$/gm,'<h5>$1</h5>');
+  html=html.replace(/^####\s+(.+)$/gm,'<h4>$1</h4>');
+  html=html.replace(/^###\s+(.+)$/gm,'<h3>$1</h3>');
+  html=html.replace(/^##\s+(.+)$/gm,'<h2>$1</h2>');
+  html=html.replace(/^#\s+(.+)$/gm,'<h1>$1</h1>');
+  // HR
+  html=html.replace(/^---+$/gm,'<hr>');
+  // Blockquote
+  html=html.replace(/^>\s+(.+)$/gm,'<blockquote>$1</blockquote>');
+  // Bold + Italic
+  html=html.replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>');
+  html=html.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  html=html.replace(/\*(.+?)\*/g,'<em>$1</em>');
+  html=html.replace(/~~(.+?)~~/g,'<del>$1</del>');
+  // Images
+  html=html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img src="$2" alt="$1">');
+  // Links
+  html=html.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+  // Tables
+  html=html.replace(/^(\|.+\|)\n(\|[-| :]+\|)\n((?:\|.+\|\n?)*)/gm,(m,header,sep,body)=>{
+    const ths=header.split('|').filter(c=>c.trim()).map(c=>'<th>'+c.trim()+'</th>').join('');
+    const rows=body.trim().split('\n').map(r=>{
+      const tds=r.split('|').filter(c=>c.trim()).map(c=>'<td>'+c.trim()+'</td>').join('');
+      return '<tr>'+tds+'</tr>';
+    }).join('\n');
+    return '<table>\n<thead><tr>'+ths+'</tr></thead>\n<tbody>\n'+rows+'\n</tbody>\n</table>';
+  });
+  // Unordered lists
+  html=html.replace(/^[-*]\s+(.+)$/gm,'<li>$1</li>');
+  html=html.replace(/((?:<li>.*<\/li>\n?)+)/g,'<ul>\n$1</ul>');
+  // Ordered lists
+  html=html.replace(/^\d+\.\s+(.+)$/gm,'<oli>$1</oli>');
+  html=html.replace(/((?:<oli>.*<\/oli>\n?)+)/g,m=>'<ol>\n'+m.replace(/oli>/g,'li>')+'</ol>');
+  // Paragraphs
+  html=html.split('\n\n').map(block=>{
+    block=block.trim();
+    if(!block)return '';
+    if(/^<[hupoltbd]/.test(block))return block;
+    if(/^<blockquote/.test(block))return block;
+    if(/^<hr/.test(block))return block;
+    return '<p>'+block+'</p>';
+  }).join('\n\n');
+  // Clean up
+  html=html.replace(/<p><(h[1-6]|ul|ol|pre|table|blockquote|hr)/g,'<$1');
+  html=html.replace(/<\/(h[1-6]|ul|ol|pre|table|blockquote)><\/p>/g,'</$1>');
+  return html;
+}
+
+function convert(){
+  const md=document.getElementById('md-input').value;
+  const html=md2html(md);
+  document.getElementById('preview').innerHTML=html;
+  document.getElementById('html-output').value=html;
+  const words=md.trim()?md.trim().split(/\s+/).length:0;
+  document.getElementById('stats').textContent=md.length+' chars · '+words+' words';
+}
+
+function showTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(tab==='preview'){
+    document.getElementById('preview-pane').style.display='flex';
+    document.getElementById('html-pane').style.display='none';
+    document.querySelectorAll('.tab')[0].classList.add('active');
+  }else{
+    document.getElementById('preview-pane').style.display='none';
+    document.getElementById('html-pane').style.display='flex';
+    document.querySelectorAll('.tab')[1].classList.add('active');
+  }
+}
+
+function copyHTML(){
+  navigator.clipboard.writeText(document.getElementById('html-output').value);
+}
+
+convert();
+</script>
+</body>
+</html>
